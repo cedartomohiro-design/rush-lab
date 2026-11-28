@@ -46,7 +46,7 @@ const cards=[
 {id:4,name:"サンプル・チャージ",type:"魔法",detail:"通常魔法（仮）"},
 {id:5,name:"サンプル・バリア",type:"罠",detail:"通常罠（仮）"}
 ];
-let deck=JSON.parse(localStorage.getItem("rushLabDeck")||"{}");
+let deck = JSON.parse(localStorage.getItem("rushLabDeck") || "{}");
 function showView(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));window.scrollTo(0,0)}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 function save(){localStorage.setItem("rushLabDeck",JSON.stringify(deck));render()}
