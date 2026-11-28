@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Rush Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101522;--panel:#1b2538;--panel2:#222e44;--line:#35435c;--text:#f4f6fb;--muted:#a9b4c7;--accent:#ff7048;--accentText:#25140e;--danger:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}header{padding:24px 18px 20px;background:linear-gradient(120deg,#202c47,#121827)}header small{letter-spacing:.18em;color:#ffad94;font-weight:800}header h1{font-size:34px;margin:4px 0}header p{margin:0;color:var(--muted)}nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#101522;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}button,input,select{font:inherit}button{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--panel2);color:var(--text);font-weight:700;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:var(--accent);border-color:var(--accent);color:var(--accentText)}button.active{background:var(--accent);color:var(--accentText);border-color:var(--accent)}button.danger{color:var(--danger)}nav button{white-space:nowrap}main{max-width:900px;margin:auto;padding:16px;display:grid;gap:16px}.view{display:none}.view.active{display:grid;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}.panel h2{font-size:23px;margin:0 0 12px}.panel h3{font-size:17px;margin:0 0 5px}.muted{color:var(--muted)}.notice{border-left:4px solid var(--accent);padding:10px 12px;background:#252a39;border-radius:8px;color:var(--muted);font-size:14px}.field{display:grid;gap:6px;margin:10px 0 14px}.field label{color:var(--muted);font-weight:700}.field input,.field select{width:100%;min-width:0;background:#0e1420;color:var(--text);border:1px solid var(--line);border-radius:13px;padding:13px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.stat{background:var(--panel2);border-radius:16px;padding:12px;min-width:0}.stat strong{display:block;font-size:25px}.stat span{font-size:13px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row>div:first-child{min-width:0}.card-list{display:grid;gap:0}.card-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.card-row:last-child{border-bottom:0}.card-row .meta{font-size:13px;color:var(--muted)}.card-row .name{font-weight:800;overflow-wrap:anywhere}.card-row .actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.card-row button{padding:9px 11px}.tag{display:inline-block;border:1px solid #9a593f;color:#ffb59e;border-radius:999px;padding:2px 9px;font-size:12px;margin:3px 4px 0 0}.empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toolbar button{width:100%}.count{font-variant-numeric:tabular-nums;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 24px}.hidden{display:none!important}@media(min-width:680px){main{padding:24px}.search-grid{display:grid;grid-template-columns:2fr 1fr;gap:10px}.deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card-row{gap:18px}}
+</style>
+</head>
+<body>
+<header><small>PERSONAL DECK LAB</small><h1>⚡ Rush Lab</h1><p>ラッシュデュエル用・個人デッキ研究室</p></header>
+<nav aria-label="メインメニュー">
+<button class="active" data-view="home">ホーム</button><button data-view="deck">デッキ構築</button><button data-view="duel">対戦練習</button><button data-view="review">振り返り</button>
+</nav>
+<main>
+<section id="home" class="view active">
+<div class="panel"><h2>デッキ研究を始めよう</h2><p class="muted">カード検索、デッキ枚数の管理、デッキ内容の書き出しができる試作版です。</p><button class="primary" data-go="deck">デッキ構築へ →</button></div>
+<div class="stats"><div class="stat"><strong id="homeDeckCount">0</strong><span>デッキ枚数</span></div><div class="stat"><strong id="homeKinds">0</strong><span>カード種類</span></div><div class="stat"><strong>準備中</strong><span>AI対戦</span></div></div>
+<div class="panel"><h2>次の開発ステップ</h2><p>①カードデータを整備　②デッキ構築条件チェック　③対戦ルールエンジン　④AIと対戦後の分析</p></div>
+</section>
+<section id="deck" class="view">
+<div class="panel">
+<h2>デッキ構築</h2>
+<div class="field"><label for="deckName">デッキ名</label><input id="deckName" maxlength="60" value="新しいデッキ" placeholder="デッキ名を入力"></div>
+<div class="stats"><div class="stat"><strong id="deckCount">0</strong><span>合計枚数</span></div><div class="stat"><strong id="monsterCount">0</strong><span>モンスター</span></div><div class="stat"><strong id="spellTrapCount">0</strong><span>魔法・罠</span></div></div>
+<div id="deckStatus" class="notice">現在は動作確認用のサンプルカードです。公式のデッキ構築条件は未実装です。</div>
+</div>
+<div class="panel">
+<h2>カードを探す</h2>
+<div class="search-grid">
+<div class="field"><label for="search">カード名で検索</label><input id="search" type="search" placeholder="カード名を入力"></div>
+<div class="field"><label for="typeFilter">種類で絞り込む</label><select id="typeFilter"><option value="all">すべての種類</option><option value="モンスター">モンスター</option><option value="魔法">魔法</option><option value="罠">罠</option></select></div>
+</div>
+<div class="row"><h3>カード一覧</h3><span class="count" id="resultCount"></span></div>
+<div id="cardResults" class="card-list"></div>
+</div>
+<div class="panel">
+<div class="row"><h2>マイデッキ</h2><button id="clearDeck" class="danger">デッキを空にする</button></div>
+<div id="myDeck" class="card-list"></div>
+<div class="toolbar" style="margin-top:14px"><button id="exportDeck">デッキ内容を書き出す</button><button id="copyDeck">デッキリストをコピー</button></div>
+<p class="muted" id="exportMessage" aria-live="polite"></p>
+<p class="muted">デッキはこのブラウザ内に保存されます。別端末・別ブラウザとは自動同期されません。</p>
+</div>
+</section>
+<section id="duel" class="view"><div class="panel"><h2>対戦練習</h2><p class="muted">対戦ルールエンジンとAIは未実装です。次の開発段階で作成します。</p></div></section>
+<section id="review" class="view"><div class="panel"><h2>対戦後の振り返り</h2><p class="muted">対戦ログがまだないため、分析機能は準備中です。</p></div></section>
+<div class="footer">Rush Lab · 個人用プロトタイプ · v0.2</div>
+</main>
+<script>
+"use strict";
+const STORAGE_KEY = "rushLabDeck";
+const NAME_KEY = "rushLabDeckName";
+const cards = [
+ {id:1,name:"サンプル・フレイム",type:"モンスター",detail:"レベル4 / 炎属性（仮）"},
+ {id:2,name:"サンプル・ガード",type:"モンスター",detail:"レベル3 / 地属性（仮）"},
+ {id:3,name:"サンプル・ウィング",type:"モンスター",detail:"レベル5 / 風属性（仮）"},
+ {id:4,name:"サンプル・チャージ",type:"魔法",detail:"通常魔法（仮）"},
+ {id:5,name:"サンプル・バリア",type:"罠",detail:"通常罠（仮）"}
+];
+function loadDeck(){
+ try {
+  const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+ } catch(error) { return {}; }
+}
+let deck = loadDeck();
+const $ = id => document.getElementById(id);
+function save(){
+ try {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(deck));
+  localStorage.setItem(NAME_KEY, $("deckName").value.trim() || "新しいデッキ");
+ } catch(error) {
+  $("exportMessage").textContent = "保存できませんでした。ブラウザのプライベート設定などをご確認ください。";
+ }
+}
+function countFor(id){ return Math.max(0, Number.parseInt(deck[id],10) || 0); }
+function total(){ return Object.values(deck).reduce((sum,value)=>sum + Math.max(0,Number.parseInt(value,10)||0),0); }
+function escapeHtml(value){ return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+function showView(id){
+ document.querySelectorAll(".view").forEach(el=>el.classList.toggle("active",el.id===id));
+ document.querySelectorAll("nav button").forEach(el=>el.classList.toggle("active",el.dataset.view===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function add(id){
+ deck[id]=countFor(id)+1;
+ save(); render();
+}
+function remove(id){
+ if(countFor(id)<=1) delete deck[id]; else deck[id]=countFor(id)-1;
+ save(); render();
+}
+function renderResults(){
+ const q=$("search").value.trim().toLocaleLowerCase("ja");
+ const type=$("typeFilter").value;
+ const filtered=cards.filter(card=>(!q||card.name.toLocaleLowerCase("ja").includes(q))&&(type==="all"||card.type===type));
+ $("resultCount").textContent=filtered.length+"件";
+ $("cardResults").innerHTML=filtered.length ? filtered.map(card=>`
+ <div class="card-row"><div><div class="name">${escapeHtml(card.name)}</div><span class="tag">${escapeHtml(card.type)}</span><div class="meta">${escapeHtml(card.detail)}</div></div>
+ <div class="actions"><button class="primary" data-add="${card.id}" aria-label="${escapeHtml(card.name)}を追加">＋追加</button></div></div>`).join("") : '<div class="empty">該当するカードがありません。検索語や種類を変えてみてください。</div>';
+}
+function renderDeck(){
+ const chosen=cards.filter(card=>countFor(card.id)>0);
+ $("myDeck").innerHTML=chosen.length ? chosen.map(card=>`
+ <div class="card-row"><div><div class="name">${escapeHtml(card.name)}</div><div class="meta">${escapeHtml(card.type)} · ${escapeHtml(card.detail)}</div></div>
+ <div class="actions"><button data-remove="${card.id}" aria-label="${escapeHtml(card.name)}を1枚減らす">−</button><strong class="count">${countFor(card.id)}枚</strong><button data-add="${card.id}" aria-label="${escapeHtml(card.name)}を1枚増やす">＋</button></div></div>`).join("") : '<div class="empty">まだカードがありません。「＋追加」から入れてください。</div>';
+ const monsters=cards.filter(c=>c.type==="モンスター").reduce((s,c)=>s+countFor(c.id),0);
+ $("deckCount").textContent=total();
+ $("monsterCount").textContent=monsters;
+ $("spellTrapCount").textContent=total()-monsters;
+ $("homeDeckCount").textContent=total();
+ $("homeKinds").textContent=chosen.length;
+}
+function render(){renderResults();renderDeck();}
+function deckText(){
+ const name=$("deckName").value.trim()||"新しいデッキ";
+ const lines=[`Rush Lab デッキリスト：${name}`,`合計 ${total()} 枚`];
+ cards.filter(c=>countFor(c.id)>0).forEach(c=>lines.push(`${c.name} × ${countFor(c.id)}（${c.type}）`));
+ return lines.join("\n");
+}
+document.querySelector("nav").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-view]");
+ if(button)showView(button.dataset.view);
+});
+document.querySelector("main").addEventListener("click",event=>{
+ const go=event.target.closest("button[data-go]");
+ if(go)showView(go.dataset.go);
+ const addButton=event.target.closest("button[data-add]");
+ if(addButton)add(Number(addButton.dataset.add));
+ const removeButton=event.target.closest("button[data-remove]");
+ if(removeButton)remove(Number(removeButton.dataset.remove));
+});
+$("search").addEventListener("input",renderResults);
+$("typeFilter").addEventListener("change",renderResults);
+$("deckName").value=localStorage.getItem(NAME_KEY)||"新しいデッキ";
+$("deckName").addEventListener("change",save);
+$("clearDeck").addEventListener("click",()=>{
+ if(!total()){ $("exportMessage").textContent="デッキはすでに空です。"; return; }
+ if(confirm("マイデッキのカードをすべて削除しますか？")){
+  deck={};save();render();$("exportMessage").textContent="デッキを空にしました。";
+ }
+});
+$("exportDeck").addEventListener("click",()=>{
+ const blob=new Blob([deckText()],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="rush-lab-deck.txt";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ $("exportMessage").textContent="デッキリストを書き出しました。";
+});
+$("copyDeck").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText(deckText());
+  $("exportMessage").textContent="デッキリストをコピーしました。";
+ }catch(error){
+  $("exportMessage").textContent="コピー機能が使えない場合は「デッキ内容を書き出す」を利用してください。";
+ }
+});
+render();
+</script>
+</body>
+</html>
